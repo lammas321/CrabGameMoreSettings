@@ -42,8 +42,8 @@ namespace MoreSettings
 
             ClassInjector.RegisterTypeInIl2Cpp<ModListViewSteamProfileButton>();
             ClassInjector.RegisterTypeInIl2Cpp<MicDropDownCallbacks>();
-            //ClassInjector.RegisterTypeInIl2Cpp<MyCustomSliderSetting>();
             ClassInjector.RegisterTypeInIl2Cpp<MyVolumeSlider>();
+            //ClassInjector.RegisterTypeInIl2Cpp<Rainbow>();
 
             Harmony harmony = new(MyPluginInfo.PLUGIN_NAME);
             harmony.PatchAll(typeof(Patches));
@@ -111,18 +111,6 @@ namespace MoreSettings
 
     }
 
-    /*public sealed class MyCustomSliderSetting : MonoBehaviour
-    {
-        public TextMeshProUGUI valueText;
-
-        public void SliderUpdated(float value)
-        {
-            MoreSettings.Instance.Log.LogInfo($"Updated: {value}");
-
-            valueText.text = value.ToString();
-        }
-    }*/
-
     public sealed class MyVolumeSlider : MonoBehaviour
     {
         public Slider volumeSlider;
@@ -144,4 +132,24 @@ namespace MoreSettings
                 volumeSlider.value = 100f;
         }
     }
+
+    /*public sealed class Rainbow : MonoBehaviour
+    {
+        public float duration = 1f;
+        private Renderer renderer;
+
+        public void Start()
+        {
+            renderer = GetComponent<Renderer>();
+        }
+
+        public void Update()
+        {
+            float hue = Mathf.Repeat(Time.time / duration, 1f);
+            Color rainbowColor = Color.HSVToRGB(hue, 1f, 1f);
+
+            if (renderer != null)
+                renderer.material.color = rainbowColor;
+        }
+    }*/
 }

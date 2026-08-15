@@ -1,4 +1,5 @@
 ﻿using BepInEx.IL2CPP.Utils;
+//using CrabDevKit.Utilities.CrabUi;
 using HarmonyLib;
 using SteamworksNative;
 using System.Collections;
@@ -158,6 +159,241 @@ namespace MoreSettings
             Instance.holdAttack.SetSetting(Instance.save.holdAttack);
 
 
+            /*new SettingBuilder()
+                .WithName("testing")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Testing!!"),
+
+                    new SliderComponent()
+                        .WithMinState(2)
+                        .WithMaxState(7)
+                        .WithInitialState(6)
+                        .WithCallback((state, _) => { Instance.Log.LogInfo($"Slider: {state}"); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("text")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("So"),
+
+                    new LabelComponent()
+                        .WithLabel("much"),
+
+                    new LabelComponent()
+                        .WithLabel("text!")
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("text2")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("So"),
+
+                    new LabelComponent()
+                        .WithLabel("much"),
+
+                    new LabelComponent()
+                        .WithLabel("text!"),
+
+                    new LabelComponent()
+                        .WithLabel("So"),
+
+                    new LabelComponent()
+                        .WithLabel("much"),
+
+                    new LabelComponent()
+                        .WithLabel("text!"),
+
+                    new LabelComponent()
+                        .WithLabel("So"),
+
+                    new LabelComponent()
+                        .WithLabel("much"),
+
+                    new LabelComponent()
+                        .WithLabel("text!"),
+
+                    new LabelComponent()
+                        .WithLabel("So"),
+
+                    new LabelComponent()
+                        .WithLabel("much"),
+
+                    new LabelComponent()
+                        .WithLabel("text!")
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test toggle")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Toggle!!"),
+
+                    new ToggleComponent()
+                        .WithInitialState(true)
+                        .WithCallback((state, _) => { Instance.Log.LogInfo($"Toggle: {state}"); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test toggle2")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Toggle 2!!"),
+
+                    new ToggleComponent()
+                        .WithInitialState(false)
+                        .WithCallback((state, _) => { Instance.Log.LogInfo($"Toggle 2: {state}"); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test toggle3")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Toggle 3!!"),
+
+                    new ToggleComponent()
+                        .WithInitialState(false)
+                        .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle 3: {state}"); if (state) press?.Invoke(); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test toggles")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Toggles!!"),
+
+                    new ToggleComponent()
+                        .WithInitialState(true)
+                        .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle A: {state}"); }),
+
+                    new ToggleComponent()
+                        .WithInitialState(false)
+                        .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle B: {state}"); }),
+
+                    new ToggleComponent()
+                        .WithInitialState(false)
+                        .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle C: {state}"); }),
+
+                    new ToggleComponent()
+                        .WithInitialState(false)
+                        .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle D: {state}"); }),
+
+                    new ToggleComponent()
+                        .WithInitialState(false)
+                        .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle E: {state}"); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test toggles2")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Toggles2!!"),
+
+                    new SettingBuilder()
+                        .WithName("toggles")
+                        .WithSize(0f, 40f)
+                        .WithBackgroundColor(Color.clear)
+                        .WithChildControl(false, false)
+                        .WithPadding(0, 10, 0, 0)
+                        .WithComponents(
+
+                            new ToggleComponent()
+                                .WithInitialState(true)
+                                .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle A: {state}"); }),
+
+                            new ToggleComponent()
+                                .WithInitialState(false)
+                                .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle B: {state}"); }),
+
+                            new ToggleComponent()
+                                .WithInitialState(false)
+                                .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle C: {state}"); }),
+
+                            new ToggleComponent()
+                                .WithInitialState(false)
+                                .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle D: {state}"); }),
+
+                            new ToggleComponent()
+                                .WithInitialState(false)
+                                .WithCallback((state, press) => { Instance.Log.LogInfo($"Toggle E: {state}"); })
+                        )
+                )
+                .Build();
+
+            string[] options = ["Hey", "Yo", "Wassupp", "turtles"];
+            new SettingBuilder()
+                .WithName("test scroll")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Scrolling!!"),
+
+                    new ScrollComponent()
+                        .WithInitialState(2)
+                        .WithOptions(options)
+                        .WithCallback((state, _, _) => { Instance.Log.LogInfo($"Scroll: {state} {options[state]}"); })
+                )
+                .Build();
+
+            object[] options2 = ["Hey", "Yo", "Wassupp", "turtles", 3, 4, 5];
+            new SettingBuilder()
+                .WithName("test scroll2")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Scrolling 2!!"),
+
+                    new ScrollComponent()
+                        .WithInitialState(5)
+                        .WithOptions(options2)
+                        .WithCallback((state, _, _) => { Instance.Log.LogInfo($"Scroll 2: {state} {options2[state]}"); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test key")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Keybinds!!"),
+
+                    new KeybindComponent()
+                        .WithInitialKey(KeyCode.V)
+                        .WithCallback((key, _) => { Instance.Log.LogInfo($"Keybind: {key}"); })
+                )
+                .Build();
+
+            new SettingBuilder()
+                .WithName("test button")
+                .WithParent(__instance.holdCrouch.transform.parent)
+                .WithComponents(
+                    new LabelComponent()
+                        .WithLabel("Button!!"),
+
+                    new ButtonComponent()
+                        .WithText("Sup! :3")
+                        .WithCallback(() => { Instance.Log.LogInfo("Button pressed"); Prompt.Instance.NewPrompt("Hey!", "Why'd you push me!!"); })
+                )
+                .Build();*/
+
+
             __instance.devices.gameObject.SetActive(true); // Show microphone dropdown
             __instance.devices.transform.parent.GetChild(6).gameObject.SetActive(false); // Hide Input Device
 
@@ -176,225 +412,6 @@ namespace MoreSettings
                 callbacks,
                 callbacks.GetIl2CppType().GetMethod(nameof(MicDropDownCallbacks.ApplySetting))
             );
-
-
-            /*
-            Instance.Log.LogInfo("New Slider");
-            GameObject newSliderGameObject = new("New Slider");
-            newSliderGameObject.transform.SetParent(__instance.fov.transform.parent);
-            newSliderGameObject.transform.localScale = Vector3.one;
-
-            RectTransform rect = newSliderGameObject.AddComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(rect.sizeDelta.x, 50f);
-
-            CanvasRenderer canvasRend = newSliderGameObject.AddComponent<CanvasRenderer>();
-            canvasRend.cullTransparentMesh = false;
-
-            RawImage img = newSliderGameObject.AddComponent<RawImage>();
-            img.color = new Color(0f, 0f, 0f, 0.298f);
-
-            HorizontalLayoutGroup horizontal = newSliderGameObject.AddComponent<HorizontalLayoutGroup>();
-            horizontal.childForceExpandHeight = false;
-            horizontal.childForceExpandWidth = false;
-            horizontal.spacing = 5f;
-            horizontal.padding.left = 15;
-            horizontal.padding.right = 15;
-            horizontal.padding.top = 5;
-            horizontal.padding.bottom = 5;
-
-            MyCustomSliderSetting slider = newSliderGameObject.AddComponent<MyCustomSliderSetting>();
-
-
-            Instance.Log.LogInfo("New Slider/Text");
-            GameObject newSliderText = new("Text");
-            newSliderText.transform.SetParent(newSliderGameObject.transform);
-            newSliderText.transform.localScale = Vector3.one;
-
-            RectTransform rectText = newSliderText.AddComponent<RectTransform>();
-
-            CanvasRenderer canvasRendText = newSliderText.AddComponent<CanvasRenderer>();
-            canvasRendText.cullTransparentMesh = false;
-
-            RawImage imgText = newSliderText.AddComponent<RawImage>();
-            imgText.enabled = false;
-            imgText.color = Color.red;
-
-            HorizontalLayoutGroup horizontalText = newSliderText.AddComponent<HorizontalLayoutGroup>();
-            horizontalText.childAlignment = TextAnchor.MiddleLeft;
-
-
-            Instance.Log.LogInfo("New Slider/Text/Text (TMP)");
-            GameObject newSliderTextTMP = new("Text (TMP)");
-            newSliderTextTMP.transform.SetParent(newSliderText.transform);
-            newSliderTextTMP.transform.localScale = Vector3.one;
-
-            RectTransform textRectTMP = newSliderTextTMP.AddComponent<RectTransform>();
-
-            CanvasRenderer canvasRendTextTMP = newSliderTextTMP.AddComponent<CanvasRenderer>();
-            canvasRendTextTMP.cullTransparentMesh = false;
-
-            TextMeshProUGUI textTextTMP = newSliderTextTMP.AddComponent<TextMeshProUGUI>();
-            textTextTMP.text = "New Slider";
-            textTextTMP.font = __instance.fov.value.font;
-            textTextTMP.fontSize = 40f;
-            textTextTMP.alignment = TextAlignmentOptions.Left;
-            textTextTMP.verticalAlignment = VerticalAlignmentOptions.Middle;
-
-
-            Instance.Log.LogInfo("New Slider/Interact");
-            GameObject newSliderInteract = new("Interact");
-            newSliderInteract.transform.SetParent(newSliderGameObject.transform);
-            newSliderInteract.transform.localScale = Vector3.one;
-
-            RectTransform rectInteract = newSliderInteract.AddComponent<RectTransform>();
-            rectInteract.sizeDelta = new Vector2(rectInteract.sizeDelta.x, 40f);
-
-            CanvasRenderer canvasRendInteract = newSliderInteract.AddComponent<CanvasRenderer>();
-            canvasRendInteract.cullTransparentMesh = false;
-
-            RawImage imgInteract = newSliderInteract.AddComponent<RawImage>();
-            imgInteract.enabled = false;
-            imgInteract.color = Color.red;
-
-            HorizontalLayoutGroup horizontalInteract = newSliderInteract.AddComponent<HorizontalLayoutGroup>();
-            horizontalInteract.childControlHeight = false;
-            horizontalInteract.childControlWidth = false;
-            horizontalInteract.childForceExpandHeight = false;
-            horizontalInteract.childForceExpandWidth = false;
-            horizontalInteract.spacing = 25f;
-            horizontalInteract.childAlignment = TextAnchor.MiddleCenter;
-            horizontalInteract.padding.left = 25;
-
-
-            Instance.Log.LogInfo("New Slider/Interact/Slider");
-            GameObject newSliderInteractSlider = new("Slider");
-            newSliderInteractSlider.transform.SetParent(newSliderInteract.transform);
-            newSliderInteractSlider.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractSlider = newSliderInteractSlider.AddComponent<RectTransform>();
-            rectInteractSlider.sizeDelta = new Vector2(230f, 40f);
-
-            Slider sliderInteractSlider = newSliderInteractSlider.AddComponent<Slider>();
-            sliderInteractSlider.wholeNumbers = true;
-            sliderInteractSlider.minValue = 0f;
-            sliderInteractSlider.maxValue = 300f;
-            sliderInteractSlider.value = 100f;
-            sliderInteractSlider.onValueChanged.AddListener(
-                slider,
-                slider.GetIl2CppType().GetMethod(nameof(MyCustomSliderSetting.SliderUpdated))
-            );
-
-
-            Instance.Log.LogInfo("New Slider/Interact/Slider/Background");
-            GameObject newSliderInteractSliderBackground = new("Background");
-            newSliderInteractSliderBackground.transform.SetParent(newSliderInteractSlider.transform);
-            newSliderInteractSliderBackground.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractSliderBackground = newSliderInteractSliderBackground.AddComponent<RectTransform>();
-            rectInteractSliderBackground.anchorMax = new Vector2(0.9787f, 0.75f);
-            rectInteractSliderBackground.anchorMin = new Vector2(0f, 0.25f);
-            rectInteractSliderBackground.sizeDelta = new Vector2(0f, -10f);
-
-            CanvasRenderer canvasRendInteractSliderBackground = newSliderInteractSliderBackground.AddComponent<CanvasRenderer>();
-            canvasRendInteractSliderBackground.cullTransparentMesh = false;
-
-            Image imageInteractSliderBackground = newSliderInteractSliderBackground.AddComponent<Image>();
-            imageInteractSliderBackground.color = new Color(0f, 0f, 0f, 0.5804f);
-
-
-            Instance.Log.LogInfo("New Slider/Interact/Slider/Fill Area");
-            GameObject newSliderInteractSliderFillArea = new("Fill Area");
-            newSliderInteractSliderFillArea.transform.SetParent(newSliderInteractSlider.transform);
-            newSliderInteractSliderFillArea.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractSliderFillArea = newSliderInteractSliderFillArea.AddComponent<RectTransform>();
-            rectInteractSliderFillArea.anchorMax = new Vector2(0.9787f, 0.75f);
-            rectInteractSliderFillArea.anchorMin = new Vector2(0f, 0.25f);
-            rectInteractSliderFillArea.sizeDelta = new Vector2(0f, -10f);
-
-
-            Instance.Log.LogInfo("New Slider/Interact/Slider/Fill Area/Fill");
-            GameObject newSliderInteractSliderFillAreaFill = new("Fill");
-            newSliderInteractSliderFillAreaFill.transform.SetParent(newSliderInteractSliderFillArea.transform);
-            newSliderInteractSliderFillAreaFill.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractSliderFillAreaFill = newSliderInteractSliderFillAreaFill.AddComponent<RectTransform>();
-            rectInteractSliderFillAreaFill.anchorMax = new Vector2(1f, 1f);
-            rectInteractSliderFillAreaFill.anchorMin = new Vector2(0f, 0f);
-            rectInteractSliderFillAreaFill.sizeDelta = new Vector2(0f, 0f);
-            rectInteractSliderFillAreaFill.localPosition = Vector3.zero;
-
-            CanvasRenderer canvasRendInteractSliderFillAreaFill = newSliderInteractSliderFillAreaFill.AddComponent<CanvasRenderer>();
-            canvasRendInteractSliderFillAreaFill.cullTransparentMesh = false;
-
-            Image imageInteractSliderFillAreaFill = newSliderInteractSliderFillAreaFill.AddComponent<Image>();
-            imageInteractSliderFillAreaFill.color = new Color(0.2235f, 0.2745f, 0.8f);
-
-            sliderInteractSlider.fillRect = rectInteractSliderFillAreaFill;
-
-
-            Instance.Log.LogInfo("New Slider/Interact/Slider/Handle Slide Area");
-            GameObject newSliderInteractSliderHandleSlideArea = new("Handle Slide Area");
-            newSliderInteractSliderHandleSlideArea.transform.SetParent(newSliderInteractSlider.transform);
-            newSliderInteractSliderHandleSlideArea.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractSliderHandleSlideArea = newSliderInteractSliderHandleSlideArea.AddComponent<RectTransform>();
-            rectInteractSliderHandleSlideArea.anchorMax = new Vector2(1f, 1f);
-            rectInteractSliderHandleSlideArea.anchorMin = new Vector2(0f, 0f);
-            rectInteractSliderHandleSlideArea.sizeDelta = new Vector2(-20f, 0f);
-
-
-            Instance.Log.LogInfo("New Slider/Interact/Slider/Handle Slide Area/Handle");
-            GameObject newSliderInteractSliderHandleSlideAreaHandle = new("Handle");
-            newSliderInteractSliderHandleSlideAreaHandle.transform.SetParent(newSliderInteractSliderHandleSlideArea.transform);
-            newSliderInteractSliderHandleSlideAreaHandle.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractSliderHandleSlideAreaHandle = newSliderInteractSliderHandleSlideAreaHandle.AddComponent<RectTransform>();
-            rectInteractSliderHandleSlideAreaHandle.anchorMax = new Vector2(1f, 1f);
-            rectInteractSliderHandleSlideAreaHandle.anchorMin = new Vector2(1f, 0f);
-            rectInteractSliderHandleSlideAreaHandle.sizeDelta = new Vector2(15f, 0f);
-
-            CanvasRenderer canvasRendInteractSliderHandleSlideAreaHandle = newSliderInteractSliderHandleSlideAreaHandle.AddComponent<CanvasRenderer>();
-            canvasRendInteractSliderHandleSlideAreaHandle.cullTransparentMesh = false;
-
-            newSliderInteractSliderHandleSlideAreaHandle.AddComponent<Image>();
-
-            newSliderInteractSliderHandleSlideAreaHandle.AddComponent<ButtonSfx>();
-
-            sliderInteractSlider.handleRect = rectInteractSliderHandleSlideAreaHandle;
-
-
-            Instance.Log.LogInfo("New Slider/Interact/RawImage");
-            GameObject newSliderInteractRawImage = new("RawImage");
-            newSliderInteractRawImage.transform.SetParent(newSliderInteract.transform);
-            newSliderInteractRawImage.transform.localScale = Vector3.one;
-
-            RectTransform rectInteractRawImage = newSliderInteractRawImage.AddComponent<RectTransform>();
-            rectInteractRawImage.sizeDelta = new Vector2(90f, 40f);
-
-            CanvasRenderer canvasRendInteractRawImage = newSliderInteractRawImage.AddComponent<CanvasRenderer>();
-            canvasRendInteractRawImage.cullTransparentMesh = false;
-
-            RawImage imgInteractRawImage = newSliderInteractRawImage.AddComponent<RawImage>();
-            imgInteractRawImage.color = new Color(0f, 0f, 0f, 0.502f);
-
-
-            Instance.Log.LogInfo("New Slider/Interact/RawImage/Text (TMP)");
-            GameObject newSliderInteractRawImageTMP = new("Text (TMP)");
-            newSliderInteractRawImageTMP.transform.SetParent(newSliderInteractRawImage.transform);
-            newSliderInteractRawImageTMP.transform.localScale = Vector3.one;
-
-            RectTransform textRectInteractRawImageTMP = newSliderInteractRawImageTMP.AddComponent<RectTransform>();
-            textRectInteractRawImageTMP.sizeDelta = new Vector2(textRectInteractRawImageTMP.sizeDelta.x, 40f);
-
-            CanvasRenderer canvasRendInteractRawImageTMP = newSliderInteractRawImageTMP.AddComponent<CanvasRenderer>();
-            canvasRendInteractRawImageTMP.cullTransparentMesh = false;
-
-            TextMeshProUGUI textInteractRawImageTMP = slider.valueText = newSliderInteractRawImageTMP.AddComponent<TextMeshProUGUI>();
-            textInteractRawImageTMP.text = "100";
-            textInteractRawImageTMP.font = __instance.fov.value.font;
-            textInteractRawImageTMP.alignment = TextAlignmentOptions.Center;
-            textInteractRawImageTMP.verticalAlignment = VerticalAlignmentOptions.Middle;*/
         }
 
         [HarmonyPatch(typeof(DissonanceManager), nameof(DissonanceManager.Start))]
@@ -744,33 +761,6 @@ namespace MoreSettings
                 volume = playerState.prop_InterfacePrivateAbstractBoSiBoVoVeBoVoQuObVoUnique_0.prop_Single_0;
 
             volumeSlider.value = volume * 100f;
-        }
-
-
-        [HarmonyPatch(typeof(PlayerList), nameof(PlayerList.UpdateList))]
-        [HarmonyPostfix]
-        internal static void PostPlayerListUpdateList(PlayerList __instance)
-        {
-            if (!SteamManager.Instance.IsLobbyOwner())
-                return;
-
-            foreach (Client client in LobbyManager.Instance.GetClients())
-            {
-                if (client.field_Public_CSteamID_0 == CSteamID.Nil || __instance.field_Private_Dictionary_2_UInt64_MonoBehaviourPublicRabaicRaTeusscTepiObUnique_0.ContainsKey(client.field_Public_CSteamID_0.m_SteamID))
-                    continue;
-                
-                PlayerListingPrefab playerListPlayer = UnityEngine.Object.Instantiate(__instance.namePrefab, __instance.contentParent).GetComponent<PlayerListingPrefab>();
-                __instance.field_Private_Dictionary_2_UInt64_MonoBehaviourPublicRabaicRaTeusscTepiObUnique_0.Add(client.field_Public_CSteamID_0.m_SteamID, playerListPlayer);
-
-                playerListPlayer.username.text = Chatbox.RemoveRichText(SteamFriends.GetFriendPersonaName(client.field_Public_CSteamID_0));
-                if (GameManager.Instance.activePlayers.ContainsKey(client.field_Public_CSteamID_0.m_SteamID))
-                    playerListPlayer.SetPlayer(GameManager.Instance.activePlayers[client.field_Public_CSteamID_0.m_SteamID]);
-                else
-                    playerListPlayer.SetSpectator(client.field_Public_CSteamID_0.m_SteamID);
-
-                playerListPlayer.background.color = Color.yellow;
-                playerListPlayer.icon.color = Color.yellow;
-            }
         }
 
 
